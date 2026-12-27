@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7
+
+- Added the copy button to the notice for drafts and scheduled posts. It copies a preview link, so you can share a post before it goes live.
+
 ## 1.3.6
 
 - Embedded audio (MP3, WAV) and video (MP4, MOV) are now uploaded to Pagecord, not left in the post as text. Video needs a paid Pagecord plan.
