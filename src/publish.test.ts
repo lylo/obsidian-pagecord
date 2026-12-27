@@ -395,7 +395,27 @@ describe("publishPost blog fingerprint", () => {
 		expect(writeText).toHaveBeenCalledWith("https://myblog.pagecord.com/hello");
 	});
 
-	it("has no link to copy when unpublishing", async () => {
+	it("offers to copy a draft's preview link", async () => {
+		const app = createApp({});
+		const writeText = vi.fn().mockResolvedValue(undefined);
+		vi.stubGlobal("navigator", { clipboard: { writeText } });
+		vi.spyOn(PagecordAPI.prototype, "createPost").mockResolvedValue({
+			token: "new-token",
+			title: "Hello",
+			slug: "hello",
+			status: "draft",
+			url: null,
+			preview_url: "https://myblog.pagecord.com/previews/signed",
+		});
+
+		await publishPost(app, BLOG, "draft");
+
+		noticeMessages.instances[0].messageEl.children[0].click();
+		await vi.waitFor(() => expect(noticeMessages.messages).toEqual(["Draft created on Personal", "Preview link copied"]));
+		expect(writeText).toHaveBeenCalledWith("https://myblog.pagecord.com/previews/signed");
+	});
+
+	it("has no link to copy when the API returns none", async () => {
 		const app = createApp({ pagecord_token: "old-token", status: "published" });
 		vi.spyOn(PagecordAPI.prototype, "updatePost").mockResolvedValue({
 			token: "old-token",

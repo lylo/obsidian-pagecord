@@ -178,7 +178,8 @@ export async function publishPost(app: App, blog: PagecordBlogSettings, status: 
 		const isUpdate = Boolean(pagecordToken);
 		const post = pagecordToken ? await api.updatePost(pagecordToken, params) : await api.createPost(params);
 		const notice = new Notice(publishNoticeMessage(blogName, status, isUpdate, previousStatus));
-		if (post.url) addCopyLinkButton(notice, post.url);
+		if (post.url) addCopyLinkButton(notice, post.url, "Link");
+		else if (post.preview_url) addCopyLinkButton(notice, post.preview_url, "Preview link");
 		await app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
 			fm.pagecord_token = post.token;
 			fm.pagecord_blog_fingerprint = fingerprint;
@@ -215,15 +216,15 @@ function publishNoticeMessage(
 	return previousStatus === "draft" ? `Published to ${blogName}` : `Updated post on ${blogName}`;
 }
 
-function addCopyLinkButton(notice: Notice, url: string): void {
+function addCopyLinkButton(notice: Notice, url: string, label: "Link" | "Preview link"): void {
 	notice.messageEl.addClass("pagecord-copy-link-notice");
-	const button = notice.messageEl.createEl("button", { cls: "pagecord-copy-link", attr: { "aria-label": "Copy link" } });
+	const button = notice.messageEl.createEl("button", { cls: "pagecord-copy-link", attr: { "aria-label": `Copy ${label.toLowerCase()}` } });
 	setIcon(button, "copy");
 	button.addEventListener("click", (event) => {
 		event.stopPropagation();
 		void navigator.clipboard.writeText(url).then(
-			() => notice.setMessage("Link copied"),
-			() => notice.setMessage("Couldn't copy link"),
+			() => notice.setMessage(`${label} copied`),
+			() => notice.setMessage(`Couldn't copy ${label.toLowerCase()}`),
 		);
 	});
 }

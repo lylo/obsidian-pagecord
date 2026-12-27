@@ -50,6 +50,7 @@ interface PostResponse {
 	slug: string;
 	status: string;
 	url: string | null;
+	preview_url?: string | null;
 }
 
 interface AttachmentResponse {

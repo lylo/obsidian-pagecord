@@ -35,7 +35,7 @@ Open the command palette (`Cmd/Ctrl + P`) and run:
 - **Publish to Blog Name** – creates or updates the post as published
 - **Publish to Blog Name (draft)** – creates or updates the post as a draft
 
-Once a post is published, the notice has a copy button for its address on your blog.
+Once a post is published, the notice has a copy button for its address on your blog. For a draft or scheduled post, it copies a preview link instead. Anyone you send it to can open it, though a password-protected blog still asks for its password.
 
 Commands are only available when a markdown file is active. One pair of commands is shown for each saved blog connection.
 
